@@ -85,7 +85,7 @@ class DnslookupDataRecords {
   dynamic PTR;
   dynamic SRV;
   DnslookupDataRecordsSoa? SOA;
-  List<DnslookupDataRecordsTxtItem>? TXT;
+  List<List<String>>? TXT;
   List<DnslookupDataRecordsCaaItem>? CAA;
 
   DnslookupDataRecords({
@@ -110,7 +110,7 @@ class DnslookupDataRecords {
       PTR: json['PTR'],
       SRV: json['SRV'],
       SOA: json['SOA'] != null ? DnslookupDataRecordsSoa.fromJson(json['SOA']) : null,
-      TXT: (json['TXT'] as List?)?.map((e) => DnslookupDataRecordsTxtItem.fromJson(e)).toList(),
+      TXT: json['TXT'] == null ? null : (json['TXT'] as List).map((e0) => (e0 as List).map((e1) => e1 as String).toList()).toList(),
       CAA: (json['CAA'] as List?)?.map((e) => DnslookupDataRecordsCaaItem.fromJson(e)).toList(),
     );
 }
@@ -157,18 +157,6 @@ class DnslookupDataRecordsSoa {
       retry: json['retry'],
       expire: json['expire'],
       minttl: json['minttl'],
-    );
-}
-
-class DnslookupDataRecordsTxtItem {
-  String? 0;
-
-  DnslookupDataRecordsTxtItem({
-    this.0,
-  });
-
-  factory DnslookupDataRecordsTxtItem.fromJson(Map<String, dynamic> json) => DnslookupDataRecordsTxtItem(
-      0: json['0'],
     );
 }
 
