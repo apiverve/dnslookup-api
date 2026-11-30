@@ -11,7 +11,7 @@ namespace APIVerve.API.DNSLookup
     public class DNSLookupQueryOptions
     {
         /// <summary>
-        /// The domain or DNS name to look up, without the protocol. Underscore names work too, such as _dmarc.example.com or _sip._tcp.example.com
+        /// The domain or DNS name to look up, without the protocol. Underscore names work too, such as _dmarc.example.com or _sip._tcp.example.com, and so do Unicode names such as münchen.de. With type PTR, a bare IP address is looked up as its reverse name
         /// </summary>
         [JsonProperty("domain")]
         public string Domain { get; set; }
